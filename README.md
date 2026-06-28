@@ -1,53 +1,249 @@
-# PoHW in Next.js — quick start
+# PoHW (Proof of Human Work)
 
-## 1. Scaffold (Next.js 16, App Router, TypeScript — all defaults)
+**PoHW** is a Web3 protocol that creates **tamper-proof, cryptographically verifiable proof of how digital work was created**. Instead of proving *who* created the work or detecting AI, PoHW proves the **integrity, transparency, and existence** of the creative process.
+
+Using cryptographic hashing, digital signatures, and **Solana** for immutable timestamping, PoHW enables developers, designers, researchers, freelancers, and students to share portable proof that their work has not been altered and existed at a verifiable point in time.
+
+---
+
+## Problem
+
+In the AI era, creating convincing portfolios, resumes, projects, and code has become easier than ever. However, there is no reliable way to verify:
+
+* How a project was actually created
+* Whether evidence has been modified
+* When the work originally existed
+* The creator's disclosed use of AI
+
+PoHW solves this by creating a cryptographically signed, tamper-evident proof of the creation process.
+
+---
+
+## Features
+
+* Cryptographically signed Proof of Human Work
+* SHA-256 evidence hashing
+* ECDSA P-256 digital signatures
+* Offline proof verification
+* Deterministic visual security seal
+* AI assistance disclosure
+* Peer attestations
+* Portable JSON proof
+* Solana blockchain timestamping (roadmap)
+
+---
+
+## Tech Stack
+
+* Next.js 16
+* TypeScript
+* App Router
+* Web Crypto API
+* Turbopack
+* Plain CSS
+* Solana (Proof Timestamp Layer)
+
+---
+
+## Project Structure
+
+```text
+pohw/
+├── app/
+│   ├── layout.tsx
+│   ├── page.tsx
+│   └── globals.css
+├── components/
+│   └── Pohw.tsx
+├── lib/
+│   ├── pohw.ts
+│   └── seal.tsx
+└── README.md
+```
+
+> If your project uses `src/`, place `components/` and `lib/` inside `src/`.
+
+---
+
+## Quick Start
+
+### 1. Create the project
 
 ```bash
 npx create-next-app@latest pohw --yes
 cd pohw
 ```
 
-`--yes` accepts the recommended defaults (TypeScript, ESLint, Tailwind, App Router, `@/*` alias).
-Requires Node 20.9+. Turbopack is the default bundler — no flag needed.
+Requirements:
 
-## 2. Drop in these files (overwrite where they already exist)
+* Node.js 20.9+
+* Next.js 16
+* App Router
+* TypeScript
 
+---
+
+### 2. Replace/Add Files
+
+Replace:
+
+```text
+app/layout.tsx
+app/page.tsx
+app/globals.css
 ```
-pohw/
-├─ app/
-│  ├─ layout.tsx      ← replace
-│  ├─ page.tsx        ← replace
-│  └─ globals.css     ← replace
-├─ components/
-│  └─ Pohw.tsx        ← new   (the whole UI, a client component)
-└─ lib/
-   ├─ pohw.ts         ← new   (crypto + proof core — pure, testable)
-   └─ seal.tsx        ← new   (deterministic guilloché seal)
+
+Add:
+
+```text
+components/Pohw.tsx
+lib/pohw.ts
+lib/seal.tsx
 ```
 
-If create-next-app put your code under `src/`, move `components/` and `lib/` under `src/`
-too (the `@/*` alias points at the project root or `src/` automatically).
+---
 
-## 3. Run
+### 3. Run
 
 ```bash
-npm run dev      # http://localhost:3000
+npm install
+npm run dev
 ```
 
-## Why it's structured this way
+Visit:
 
-- **`lib/pohw.ts` is framework-agnostic** — no React, no Next. You can unit-test it,
-  call it from a route handler, or reuse it in a CLI. All the cryptography lives here:
-  `canon()`, `sha256hex()`, `createProof()`, `verifyProof()`.
-- **`components/Pohw.tsx` is the only client component** (`"use client"`) — it owns form
-  state and calls the lib. Split it into `CreatePanel` / `VerifyPanel` later if you like.
-- **`lib/seal.tsx`** renders the seal as real SVG/JSX (no `dangerouslySetInnerHTML`).
+```
+http://localhost:3000
+```
 
-## Sensible next steps
+---
 
-1. **Make one evidence source real**: add `app/api/github/route.ts` that fetches a repo's
-   commit count server-side, so build evidence can't be self-inflated.
-2. **Persist identity**: export/import the private key (JWK) instead of regenerating per session.
-3. **Test the core**: `lib/pohw.ts` is pure — add a Vitest spec asserting a clean proof
-   verifies and a tampered one fails.
-# pohw-next
+## How PoHW Works
+
+```text
+Collect Evidence
+        │
+        ▼
+Canonical JSON
+        │
+        ▼
+SHA-256 Hash
+        │
+        ▼
+ECDSA Signature
+        │
+        ▼
+PoHW Proof
+        │
+        ▼
+Offline Verification
+```
+
+The proof contains:
+
+* Project metadata
+* Build evidence
+* Time tracking
+* AI disclosure
+* Peer attestations
+* Public key
+* Digital signature
+
+If even a single byte changes after signing, verification fails.
+
+---
+
+## Why Solana?
+
+PoHW already guarantees:
+
+* Integrity
+* Authenticity
+* Tamper detection
+
+Solana adds:
+
+* Immutable timestamps
+* Proof of existence
+* Public verification
+* Decentralized trust
+* Extremely low transaction fees
+
+Instead of storing project files on-chain, PoHW stores only the **SHA-256 hash** of the proof, preserving privacy while creating a permanent public record.
+
+---
+
+## Design Principles
+
+* Do **not** detect AI.
+* Do **not** verify identity.
+* Do **prove integrity.**
+* Do **prove authenticity.**
+* Do **prove existence.**
+
+Honest AI disclosure is encouraged over attempting to prove "100% human" work.
+
+---
+
+## Current Status
+
+* Create Proof
+* Download Proof JSON
+* Verify Proof
+* Offline Verification
+* Tamper Detection
+* Deterministic Security Seal
+
+---
+
+## Roadmap
+
+### Phase 1
+
+* Core cryptographic protocol
+
+### Phase 2
+
+* GitHub evidence integration
+
+### Phase 3
+
+* Solana hash anchoring
+
+### Phase 4
+
+* Export/Import signing keys
+
+### Phase 5
+
+* Peer counter-signatures
+
+### Phase 6
+
+* Universal creator reputation protocol
+
+---
+
+## Future Integrations
+
+* GitHub
+* Figma
+* Linear
+* Jira
+* Notion
+* Google Docs
+* VS Code
+* Time tracking providers
+* Wallet authentication
+
+---
+
+## License
+
+MIT License
+
+---
+
+## Vision
+
+**GitHub stores your code. PoHW proves your work. Solana proves it existed.**
